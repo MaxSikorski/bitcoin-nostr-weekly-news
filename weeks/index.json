@@ -1,6 +1,11 @@
 {
     "weeks": [
         {
+            "id": "2026-W49",
+            "date": "2026-12-02",
+            "title": "Don't Trust, Verify"
+        },
+        {
             "id": "2026-W48",
             "date": "2026-11-25",
             "title": "Fake Servers, Real Fixes"

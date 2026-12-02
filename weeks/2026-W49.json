@@ -1,0 +1,897 @@
+{
+    "week": "2026-W49",
+    "date": "2026-12-02",
+    "title": "Don't Trust, Verify",
+    "subtitle": "This week in Bitcoin & Nostr news",
+    "timerMinutes": 20,
+    "topics": [
+        {
+            "id": "market",
+            "title": "Live Dashboard & Market",
+            "description": "November down about 24%, an eighth red week, ten red ETF days, and one loud move from self-custody to ETFs",
+            "type": "discussion",
+            "accent": "bitcoin",
+            "slides": [
+                {
+                    "heading": "Live Dashboard",
+                    "body": "Where Bitcoin sits right now. The full dashboards:",
+                    "widget": "live-price",
+                    "links": [
+                        {
+                            "label": "Clark Moody Dashboard",
+                            "url": "https://bitcoin.clarkmoody.com/dashboard/"
+                        },
+                        {
+                            "label": "mempool.space",
+                            "url": "https://mempool.space"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Market: November's Hangover",
+                    "body": "November on Coinbase: $78,231 → $59,540, about −24%. Drag the slider back to the high.",
+                    "widget": "price-range",
+                    "link": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
+                    "linkLabel": "Coinbase daily candles"
+                },
+                {
+                    "heading": "Market: The Week Behind the Price",
+                    "bullets": [
+                        "Eighth red week in a row: Sunday close $59,939. Fear & Greed 12",
+                        "Spot ETFs: ten straight outflow days through Dec 1 (−$314.4M that day)",
+                        "Strategy +1,195 BTC (now 852,500), but $227M went to STRC buybacks; MSCI dropped it Nov 30",
+                        "Trump Media paid off $883.5M of notes with a $450M bitcoin-backed loan",
+                        "Russia: VTB and the Moscow Exchange open BTC trading, KYC'd and capped"
+                    ],
+                    "link": "https://farside.co.uk/btc/",
+                    "linkLabel": "Farside: ETF flows",
+                    "links": [
+                        {
+                            "label": "Strategy 8-K",
+                            "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
+                        },
+                        {
+                            "label": "Trump Media release",
+                            "url": "https://www.sec.gov/Archives/edgar/data/1849635/000143774926038459/ex_1051936.htm"
+                        },
+                        {
+                            "label": "Fear & Greed Index",
+                            "url": "https://alternative.me/crypto/fear-and-greed-index/"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Discussion: Keys or a Receipt?",
+                    "body": "BritishHodl moved all his bitcoin, and everyone close to him, from self-custody into IBIT and FBTC: \"What a relief.\" The replies were a pile-on. What do you give up for no seed backups, and when does an ETF make sense?",
+                    "link": "https://x.com/BritishHodl/status/2127721748258844821",
+                    "linkLabel": "BritishHodl's post"
+                }
+            ]
+        },
+        {
+            "id": "quantum-corner",
+            "title": "Crypto Corner: The AI Paper Is Out",
+            "description": "Anthropic's AI-found lattice attack is real but galactic, it doesn't touch Bitcoin, and Bitcoin's own post-quantum work moved the same week",
+            "type": "discussion",
+            "accent": "bitcoin",
+            "slides": [
+                {
+                    "heading": "Crypto Corner: The AI Paper Is Out",
+                    "body": "After a week of \"AI broke crypto\" rumors, Anthropic published four papers found by unreleased Claude models: a quantum attack on module lattices (ML-KEM, ML-DSA).",
+                    "bullets": [
+                        "\"Galactic\": faster on paper, far slower than existing attacks at real key sizes",
+                        "CIRG: even 2^1000 quantum operations is far below its cost for ML-KEM-512",
+                        "No classical speedup at all",
+                        "Anthropic: it lowers \"long-term confidence in structured lattices\""
+                    ],
+                    "link": "https://github.com/anthropics/formal-math/tree/main/lattices",
+                    "linkLabel": "Anthropic: the four papers",
+                    "links": [
+                        {
+                            "label": "CIRG: initial assessment",
+                            "url": "https://cirg.org/statements/1/"
+                        },
+                        {
+                            "label": "Anthropic's announcement",
+                            "url": "https://x.com/AnthropicAI/status/2127538548119339339"
+                        }
+                    ]
+                },
+                {
+                    "heading": "What It Means for Bitcoin",
+                    "bullets": [
+                        "Bitcoin signs with ECDSA and Schnorr on secp256k1. No lattices anywhere",
+                        "Adam Back: \"bitcoin doesn't aim to use lattices for PQ\". Its plans are hash-based",
+                        "SHRINCS (324-byte hash-based signatures) gets draft machine-checked proofs",
+                        "NAEST: AES-based PQ signatures with watch-only wallets and stealth addresses (early)",
+                        "PQB: an ECDSA + hash-based hybrid lock on mainnet today, no soft fork (\"for the brave\")"
+                    ],
+                    "link": "https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139",
+                    "linkLabel": "Delving Bitcoin: NAEST",
+                    "links": [
+                        {
+                            "label": "Blockstream Research: SHRINCS proofs",
+                            "url": "https://x.com/blksresearch/status/2127330942561944043"
+                        },
+                        {
+                            "label": "Oren Yomtov: PQB",
+                            "url": "https://x.com/orenyomtov/status/2127764458030145854"
+                        },
+                        {
+                            "label": "Bitcoin Quantum Consortium",
+                            "url": "https://x.com/BTCconsortium/status/2127444536263901449"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Keep Calm, Plan Ahead",
+                    "bullets": [
+                        "CIRG: keep migrating to post-quantum crypto, use hybrids, make schemes easy to swap",
+                        "Ledger CTO: \"No cryptanalysis will break RSA or ECC at real-world parameters\"",
+                        "Coinbase: no one has shown a practical break of any major blockchain's signatures",
+                        "The real long-term threat is still Shor on a big quantum computer. Don't reuse addresses",
+                        "Discussion: how would we even know if someone broke ECDSA?"
+                    ],
+                    "link": "https://cirg.org/",
+                    "linkLabel": "CIRG",
+                    "links": [
+                        {
+                            "label": "Guillemet's predictions",
+                            "url": "https://x.com/P3b7_/status/2127072521518293204"
+                        },
+                        {
+                            "label": "Coinbase: AI and cryptography",
+                            "url": "https://www.coinbase.com/blog/ai-and-cryptography-what-we-know-and-how-we-protect-client-assets"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "security-desk",
+            "title": "Security Desk: Your Node Talks Too Much",
+            "description": "A 35-cent payment can reveal your node's IP, a court order arrives as Bitcoin dust, and poisoned local AI models",
+            "type": "discussion",
+            "accent": "bitcoin",
+            "slides": [
+                {
+                    "heading": "Security Desk: Your Node Talks Too Much",
+                    "body": "Bitcoin Core re-announces unconfirmed wallet transactions after 12–36 hours. Pay a tiny amount to someone's used address, wait, and see which node speaks up: 30 of 30 in a test network, for under 35 cents a try.",
+                    "bullets": [
+                        "Hits Core wallets, watch-only too, plus Sparrow (Core mode), Specter, Liana and JoinMarket",
+                        "Tor plus clearnet still leaks: the re-announce goes out on every network",
+                        "No fix merged yet. Today: run Tor-only, or -walletbroadcast=0 and broadcast by hand"
+                    ],
+                    "link": "https://delvingbitcoin.org/t/exploiting-wallet-rebroadcast-to-link-addresses-to-node-ips-and-more/3123",
+                    "linkLabel": "Delving Bitcoin: the attack"
+                },
+                {
+                    "heading": "A Court Order, Delivered as Dust",
+                    "body": "On Dec 1, Binance's Abu Dhabi custodian sent dust to 23,444 addresses tied to the Oct 29 hack, in block 978,284. Each payment carries an OP_RETURN, \"Please see:\" in three languages, linking a $6.5B freezing order.",
+                    "bullets": [
+                        "A notice can't freeze or move anyone's bitcoin",
+                        "CoinDesk: about 94% of the addresses were already empty",
+                        "Trade P2P? Unexpected dust with a message is a reason to look before you buy"
+                    ],
+                    "link": "https://mempool.space/block/978284",
+                    "linkLabel": "mempool.space: block 978,284",
+                    "links": [
+                        {
+                            "label": "Guardian: what Bitcoin carried",
+                            "url": "https://guardian.security/blog/binance-bitcoin-court-order-notices/"
+                        },
+                        {
+                            "label": "CoinDesk analysis",
+                            "url": "https://www.coindesk.com/markets/2026/12/02/binance-serves-north-korean-hackers-a-court-order-via-23-444-tiny-bitcoin-payments"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Also This Week",
+                    "bullets": [
+                        "5 poisoned GGUF models on Hugging Face (2,428 downloads); gguf-radar scans without running them",
+                        "\"Check my SeedSigner\": a test page for Dark Skippy-style nonce leaks",
+                        "Zodia Custody (Standard Chartered) discloses a breach of client contact data",
+                        "Toronto Star: a gun-for-hire crew behind Canadian home invasions. Wrench attacks are real"
+                    ],
+                    "link": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+                    "linkLabel": "Malspark: poisoned GGUFs",
+                    "links": [
+                        {
+                            "label": "gguf-radar",
+                            "url": "https://github.com/Root0ne/gguf-radar"
+                        },
+                        {
+                            "label": "Zodia breach (CoinDesk)",
+                            "url": "https://www.coindesk.com/tech/2026/11/26/standard-chartered-s-zodia-custody-suffers-data-breach-exposing-client-information"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "lightning-corner",
+            "title": "Lightning Corner: Cash App's Gate",
+            "description": "Cash App's Lightning pay link only pays Lightspark invoices, Kesa batch-pays from your own NWC wallet, and Eclair ships security fixes",
+            "type": "discussion",
+            "accent": "bitcoin",
+            "slides": [
+                {
+                    "heading": "Lightning Corner: Cash App's Gate",
+                    "body": "Cash App's Lightning pay link only paid Lightspark-owned nodes (Nov 30 test).",
+                    "imageUrl": "photos/2026-W49/lightning-corner-cash-app-lab.jpg",
+                    "bullets": [
+                        "Cancelled: Phoenix, Lexe, Alby, Zeus, a public node",
+                        "Pasting the invoice into Cash App still works"
+                    ],
+                    "link": "https://x.com/MegalithicBTC/status/2127830721234698452",
+                    "linkLabel": "Megalithic: the open letter",
+                    "links": [
+                        {
+                            "label": "OpenReceive lab (image)",
+                            "url": "https://openreceive.org/cashapp-lab"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Is Lightning Still One Network?",
+                    "body": "Megalithic's open letter asks Block to accept any standard Lightning invoice. Super Testnet retweeted it.",
+                    "bullets": [
+                        "Paid: Wallet of Satoshi (Lightspark) with a fixed partner tag in the memo",
+                        "Have Cash App? OpenReceive's lab lets you test it yourself",
+                        "Discussion: what happens to an open network when big wallets pick partners?"
+                    ],
+                    "link": "https://openreceive.org/cashapp-lab",
+                    "linkLabel": "OpenReceive: Cash App button lab"
+                },
+                {
+                    "heading": "Pay Everyone at Once: Kesa",
+                    "body": "Kesa (MIT) is a desktop app that pays a whole list of Lightning addresses from your own wallet. No sign-up and no Kesa server. Its first demo paid 21 merchants 21 sats each in 40 seconds, with 0 failures.",
+                    "bullets": [
+                        "Any Nostr Wallet Connect wallet (tested: Coinos, Primal, Minibits) or Blink",
+                        "Cap it with your NWC budget. Every run is a dry run until you confirm",
+                        "Early alpha (v0.1.1): small amounts first. Good for bounties and prizes"
+                    ],
+                    "link": "https://github.com/BitcoinUbuntu/kesa",
+                    "linkLabel": "GitHub: BitcoinUbuntu/kesa",
+                    "links": [
+                        {
+                            "label": "The 21 × 21 sats demo",
+                            "url": "https://x.com/BitcoinUbuntu/status/2127493221143986428"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Also This Week",
+                    "bullets": [
+                        "Eclair v0.14.7: security fixes ACINQ says malicious nodes can exploit. Upgrade",
+                        "Core Lightning v26.12rc3: the final release is close",
+                        "LND merges stateless BOLT 12 invoices, so invoice spam can't fill your node",
+                        "Loop v0.36: static addresses rotate receive and change addresses",
+                        "Super Testnet: anything that can create and settle HTLCs can route a payment"
+                    ],
+                    "link": "https://github.com/ACINQ/eclair/releases/tag/v0.14.7",
+                    "linkLabel": "Eclair v0.14.7",
+                    "links": [
+                        {
+                            "label": "CLN v26.12rc3",
+                            "url": "https://github.com/ElementsProject/lightning/pull/9795"
+                        },
+                        {
+                            "label": "LND #11532",
+                            "url": "https://github.com/lightningnetwork/lnd/pull/11532"
+                        },
+                        {
+                            "label": "bitcoinix 0.2.1",
+                            "url": "https://github.com/bitcoinix/bitcoinix/releases/tag/v0.2.1"
+                        },
+                        {
+                            "label": "Loop v0.36.0",
+                            "url": "https://github.com/lightninglabs/loop/releases/tag/v0.36.0-beta"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "mining-energy",
+            "title": "Mining & Energy: Secure Your Home Miner",
+            "description": "A forged internet route stole hashrate from 1,000+ sites; SV2, TLS and a new local protocol reach home rigs; hashprice sits near its record low",
+            "type": "discussion",
+            "accent": "bitcoin",
+            "slides": [
+                {
+                    "heading": "Mining & Energy: Secure Your Home Miner",
+                    "body": "A forged internet route sent plain Stratum V1 miners to a fake pool: up to 1.9 EH/s, 1,000+ sites.",
+                    "imageUrl": "photos/2026-W49/mining-energy-hashrate-hijack.jpg",
+                    "bullets": [
+                        "No pool or payout address was breached",
+                        "Fix: Stratum V2 or TLS. Only ~1.5% of ckpool uses SV2"
+                    ],
+                    "link": "https://braiins.com/blog/bitcoin-hashrate-hijacking-unencrypted-stratum-v1",
+                    "linkLabel": "Braiins: the hijack (image)"
+                },
+                {
+                    "heading": "Encryption Comes Home",
+                    "bullets": [
+                        "Braiins OS 26.11: encrypt the pool link with a stratum+tls:// URL; Braiins has a free proxy too",
+                        "Splash Pool: native SV2 for Bitaxe (AxeOS 2.14+, port 3336) plus an open-source proxy",
+                        "Stratum Local (draft BIP): mine against your own node on your LAN, with your own payouts",
+                        "Avalon Nano 3S runs SV2 on stock firmware; Start9 adds a one-click SV1→SV2 translator",
+                        "256 Red Team advent: one advisory a day to Dec 24 (Door 1: a hostile pool could stall Mujina)"
+                    ],
+                    "link": "https://delvingbitcoin.org/t/stratum-local-a-binary-local-mining-protocol-for-home-miners-and-lans/3146",
+                    "linkLabel": "Delving Bitcoin: Stratum Local",
+                    "links": [
+                        {
+                            "label": "Braiins OS 26.11",
+                            "url": "https://x.com/Braiins/status/2127812206028820817"
+                        },
+                        {
+                            "label": "Splash Pool setup",
+                            "url": "https://splashpool.us/start"
+                        },
+                        {
+                            "label": "Hydrapool 2.7.0",
+                            "url": "https://github.com/256foundation/hydrapool/releases/tag/v2.7.0"
+                        },
+                        {
+                            "label": "RT-2026-018",
+                            "url": "https://redteam.256foundation.org/advisories/RT-2026-018"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Thin Margins, Big Power",
+                    "bullets": [
+                        "Hashprice hit a record low $25.94/PH/day on Nov 27; about $26–27 this week",
+                        "Next retarget about −6% (around Dec 11) after the +7.61% jump",
+                        "MARA closes a $1.5B, 505 MW Ohio gas plant; Hut 8 signs an 18-year, $7.2B AI lease",
+                        "Foundry (~26% of blocks) adds PPLNS for KYC'd miners; Hydrapool 2.7 and P2Poolv2 do it permissionless",
+                        "U.S. permitting reform (BAAJA) passes the House"
+                    ],
+                    "link": "https://mempool.space/difficulty",
+                    "linkLabel": "mempool.space: difficulty",
+                    "links": [
+                        {
+                            "label": "Hashrate Index",
+                            "url": "https://hashrateindex.com/"
+                        },
+                        {
+                            "label": "MARA: Long Ridge",
+                            "url": "https://ir.mara.com/news-events/press-releases/detail/1431/mara-completes-acquisition-of-long-ridge-energy-power"
+                        },
+                        {
+                            "label": "Hut 8: $7.2B lease",
+                            "url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its"
+                        },
+                        {
+                            "label": "BAAJA passes the House",
+                            "url": "https://www.epw.senate.gov/press/rep/house-passes-capitos-bipartisan-american-affordability-and-jobs-act/"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "bitcoin-dev",
+            "title": "Bitcoin Dev: A Full Node in 20 Minutes",
+            "description": "Floresta's SwiftSync, a new BIP editor team, Core's witness memory fix and HRF's Round III grants",
+            "type": "discussion",
+            "accent": "bitcoin",
+            "slides": [
+                {
+                    "heading": "Bitcoin Dev: A Full Node in 20 Minutes",
+                    "body": "Floresta v0.10.0 synced a Utreexo full node from genesis in about 20 minutes.",
+                    "imageUrl": "photos/2026-W49/bitcoin-dev-floresta-v0-10.jpg",
+                    "bullets": [
+                        "~32 min on 4 CPUs and 8 GB: old hardware works",
+                        "RPC login now on by default"
+                    ],
+                    "link": "https://www.getfloresta.org/blog/release-v0.10.0",
+                    "linkLabel": "Floresta v0.10.0 (image)"
+                },
+                {
+                    "heading": "Also in Dev",
+                    "bullets": [
+                        "Optech #433: Murch asks for a refreshed BIP editor team; roasbeef steps down at year end",
+                        "Core merges sipa's fix: a worst-case transaction in memory drops from ~28 to 1.6 bytes per weight unit",
+                        "BIP 325 (signet) marked Deployed after about six years live",
+                        "New BIP drafts: OP_TX, and a BIP39 seed as a descriptor key",
+                        "HRF Round III: SeedSigner off the Pi Zero, Specter DIY, Stealth, Pawavox (Nostr), Strandedwatt solar mining"
+                    ],
+                    "link": "https://bitcoinops.org/en/newsletters/2026/11/27/",
+                    "linkLabel": "Optech #433",
+                    "links": [
+                        {
+                            "label": "Core #36895",
+                            "url": "https://github.com/bitcoin/bitcoin/pull/36895"
+                        },
+                        {
+                            "label": "BIP 325 Deployed",
+                            "url": "https://github.com/bitcoin/bips/pull/2364"
+                        },
+                        {
+                            "label": "OP_TX draft",
+                            "url": "https://github.com/bitcoin/bips/pull/2360"
+                        },
+                        {
+                            "label": "HRF Round III",
+                            "url": "https://hrf.org/latest/hrf-bitcoin-development-fund-supports-seven-freedom-tech-projects-worldwide/"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "policy-corner",
+            "title": "Policy Corner: Reserves, Rules and Rails",
+            "description": "The Strategic Bitcoin Reserve bill reaches the House floor calendar, Latvia says no, and a U.S. bank fails",
+            "type": "discussion",
+            "accent": "bitcoin",
+            "slides": [
+                {
+                    "heading": "Policy Corner: Reserves, Rules and Rails",
+                    "bullets": [
+                        "H.R. 8957 (Strategic Bitcoin Reserve) reported to the House: no selling for 20 years. Runs out Jan 3",
+                        "SEC and CFTC nominees clear committee unanimously; the full Senate must act by Jan 3",
+                        "Latvia's central bank: a bitcoin reserve was \"never discussed\"",
+                        "Argentina bans its central bank from financing the government",
+                        "Kenya's draft CARF rules cover transfers to wallets it can't identify (comments by Dec 8)",
+                        "United Fidelity Bank fails: about $5.9B in assets, a $1.83B hit to the FDIC fund"
+                    ],
+                    "link": "https://www.coindesk.com/policy/2026/11/26/strategic-bitcoin-reserve-bill-to-lock-up-u-s-government-held-bitcoin-for-20-years-goes-to-full-house",
+                    "linkLabel": "CoinDesk: H.R. 8957",
+                    "links": [
+                        {
+                            "label": "SEC nominees (Roll Call)",
+                            "url": "https://www.rollcall.com/2026/12/01/senate-banking-unanimously-advances-sec-nominees"
+                        },
+                        {
+                            "label": "Latvia (CoinDesk)",
+                            "url": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization"
+                        },
+                        {
+                            "label": "Argentina",
+                            "url": "https://www.argentina.gob.ar/noticias/comunicado-oficial-numero-173"
+                        },
+                        {
+                            "label": "Kenya KRA drafts",
+                            "url": "https://www.kra.go.ke/individual/2421-the-draft-tax-procedures-common-reporting-standard-regulations-2026-and-the-draft-the-tax-procedures-crypto-asset-framework-regulations-2026"
+                        },
+                        {
+                            "label": "FDIC",
+                            "url": "https://www.fdic.gov/news/press-releases/2026/first-citizens-bank-trust-company-raleigh-north-carolina-assumes"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "payments-ecash",
+            "title": "Ecash Corner: $23 Tap-to-Pay",
+            "description": "nucula's open-hardware Cashu terminal, a browser Cashu wallet, Fedimint 0.13.1 and NutNovember's 100+ projects",
+            "type": "tool",
+            "accent": "bitcoin",
+            "slides": [
+                {
+                    "heading": "Ecash Corner: $23 Tap-to-Pay",
+                    "body": "An open-hardware ESP32 board: Cashu ecash, NFC tap payments, even offline.",
+                    "imageUrl": "photos/2026-W49/payments-ecash-nucula.jpg",
+                    "bullets": [
+                        "For vending machines, laundromats, transit, arcades",
+                        "Maker project: order the board, print a case"
+                    ],
+                    "link": "https://nucula.dev",
+                    "linkLabel": "nucula.dev (image)",
+                    "links": [
+                        {
+                            "label": "GitHub: nucula-board",
+                            "url": "https://github.com/zeugmaster/nucula-board"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Also in Ecash",
+                    "bullets": [
+                        "blindsig: an MIT Cashu wallet that runs in your browser, no app store",
+                        "Fedimint v0.13.1: every v0.13.0 guardian should upgrade",
+                        "bitcoinix 0.2.1 (NixOS): run your own Cashu mint on LND or Core Lightning",
+                        "NutNovember closed with 100+ hackathon submissions",
+                        "Lightning Piggy: an open-source e-ink piggy bank for kids, now with a family wallet"
+                    ],
+                    "link": "https://github.com/Random21m/blindsig",
+                    "linkLabel": "blindsig",
+                    "links": [
+                        {
+                            "label": "Fedimint v0.13.1",
+                            "url": "https://github.com/fedimint/fedimint/releases/tag/v0.13.1"
+                        },
+                        {
+                            "label": "bitcoinix 0.2.1",
+                            "url": "https://github.com/bitcoinix/bitcoinix/releases/tag/v0.2.1"
+                        },
+                        {
+                            "label": "Lightning Piggy",
+                            "url": "https://github.com/LightningPiggy"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "nostr-this-week",
+            "title": "Nostr This Week: bitchat Grows Up",
+            "description": "bitchat 2.0 and 2.1 bring Tor, NIP-17 DMs and a Cashu wallet; Marmot device linking; zap goals and shared mute lists",
+            "type": "discussion",
+            "accent": "nostr",
+            "slides": [
+                {
+                    "heading": "Nostr This Week: bitchat Grows Up",
+                    "bullets": [
+                        "bitchat 2.0: Tor on by default, Stealth mode with panic wipe, groups across Bluetooth mesh and Nostr",
+                        "bitchat 2.1: NIP-17 DMs with Damus, Amethyst and Primal, a built-in Cashu wallet, Blossom media",
+                        "Offline Crew Mode: Safe / Moving / Meetup / SOS check-ins with no internet",
+                        "Amethyst: link your devices in encrypted Marmot chats with a seven-emoji check"
+                    ],
+                    "link": "https://github.com/permissionlesstech/bitchat/releases/tag/v2.1.0",
+                    "linkLabel": "bitchat 2.1.0",
+                    "links": [
+                        {
+                            "label": "bitchat 2.0.0",
+                            "url": "https://github.com/permissionlesstech/bitchat/releases/tag/v2.0.0"
+                        },
+                        {
+                            "label": "Nostr Compass #50",
+                            "url": "https://nostrcompass.org/en/newsletters/2026-11-25-newsletter/"
+                        },
+                        {
+                            "label": "NIP-5E",
+                            "url": "https://github.com/nostr-protocol/nips/pull/2557"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Also This Week",
+                    "bullets": [
+                        "YakiHonne: Zap Goals on articles (NIP-75), emoji packs and statuses, in any client that supports them",
+                        "Shared mute lists: one person keeps the spam list, subscribers get every update (NIP-51 PR)",
+                        "fips2go v0.13: FIPS mesh nodes find internet exit nodes over Nostr (an exit can see your traffic)",
+                        "Check the date: the viral \"bitchat #1 in Uganda\" post is January's story"
+                    ],
+                    "link": "https://x.com/YakiHonne/status/2127787836313420014",
+                    "linkLabel": "YakiHonne update",
+                    "links": [
+                        {
+                            "label": "NIP-51 mute sets PR",
+                            "url": "https://github.com/nostr-protocol/nips/pull/2564"
+                        },
+                        {
+                            "label": "Reuters, Jan 14",
+                            "url": "https://www.reuters.com/business/media-telecom/ugandans-iranians-turn-dorseys-messaging-app-bitchat-web-crackdowns-2026-01-14/"
+                        },
+                        {
+                            "label": "fips2go v0.13.0",
+                            "url": "https://github.com/fr34aky/fips2go/releases/tag/v0.13.0"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "ai-corner",
+            "title": "AI Corner: Agents With Allowances",
+            "description": "An L402-paid video with receipts, passkey-approved agent payments, open models you run yourself, and AI that proves Bitcoin code correct",
+            "type": "discussion",
+            "accent": "nostr",
+            "slides": [
+                {
+                    "heading": "AI Corner: Agents With Allowances",
+                    "body": "Writ let software buy the voice, images and music for a video over Lightning: 10,427 sats across 69 calls, under a 20,000-sat cap.",
+                    "bullets": [
+                        "Bitdrum: Claude gets a Lightning wallet over MCP; only your passkey approves a payment",
+                        "Bark's NWC paid a home GPU in sats to run an open model over Mesh-LLM",
+                        "Lampo: 1,000 sats buys about 2.5M DeepSeek V4 Flash tokens"
+                    ],
+                    "link": "https://writ.lightningenable.com/companion",
+                    "linkLabel": "Writ: costs and receipts",
+                    "links": [
+                        {
+                            "label": "Bitdrum",
+                            "url": "https://bitdrum.xyz"
+                        },
+                        {
+                            "label": "Lampo",
+                            "url": "https://lampo.run"
+                        },
+                        {
+                            "label": "Numes",
+                            "url": "https://numes.ai"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Run It Yourself, Safely",
+                    "bullets": [
+                        "LocalAI 5.1: use your home model server from an Android phone",
+                        "SayIt 0.4 (calle): 10 new local voices on Apple silicon, nothing leaves the Mac",
+                        "Marmot Agents: talk to coding agents on your own machine in encrypted Nostr chats",
+                        "Careful: 5 poisoned GGUF models. Use known quantizers and scan with gguf-radar"
+                    ],
+                    "link": "https://github.com/mudler/LocalAI/releases/tag/v5.1.0",
+                    "linkLabel": "LocalAI 5.1.0",
+                    "links": [
+                        {
+                            "label": "SayIt 0.4.0",
+                            "url": "https://github.com/callebtc/sayit/releases/tag/v0.4.0"
+                        },
+                        {
+                            "label": "Marmot Agents",
+                            "url": "https://github.com/marmot-protocol/marmot-agents"
+                        },
+                        {
+                            "label": "gguf-radar",
+                            "url": "https://github.com/Root0ne/gguf-radar"
+                        }
+                    ]
+                },
+                {
+                    "heading": "AI Writes, a Proof Checker Keeps It Honest",
+                    "body": "Blockstream's AI agents proved all 533 Simplicity jets; Rocq checked every proof.",
+                    "imageUrl": "photos/2026-W49/ai-corner-simplicity-proofs.jpg",
+                    "bullets": [
+                        "It found one real spec bug",
+                        "WalletScrutiny's agents fixed a reproducible-build check"
+                    ],
+                    "link": "https://blog.blockstream.com/proving-simplicity-jets-with-ai",
+                    "linkLabel": "Blockstream (image)"
+                }
+            ]
+        },
+        {
+            "id": "builder-spotlight",
+            "title": "Builder Spotlight: Trust Issues, Live",
+            "description": "My live demo: a Lightning node and a wallet on signet with no Bitcoin node, and a cheater caught one block later",
+            "type": "tool",
+            "accent": "bitcoin",
+            "slides": [
+                {
+                    "heading": "Builder Spotlight: Trust Issues, Live",
+                    "body": "A full node is 700+ GB and a week of syncing. The shortcut: trust one company's explorer.",
+                    "imageUrl": "photos/2026-W47/builder-spotlight-trust-issues.png",
+                    "bullets": [
+                        "Lightning gives you a fixed window to punish a cheating close",
+                        "An explorer that hides a block or drops your penalty can make you miss it"
+                    ],
+                    "link": "https://maxsikorski.github.io/trust-issues/",
+                    "linkLabel": "Trust Issues"
+                },
+                {
+                    "heading": "The Idea",
+                    "body": "Trust Issues pretends to be bitcoind and asks three block explorers over Tor.",
+                    "bullets": [
+                        "Proves what it can: proof of work, merkle proofs, signet signatures",
+                        "Cross-checks the rest: fees, \"unspent\", the tip",
+                        "Sends every transaction to every explorer at once",
+                        "Stops rather than guess when they disagree",
+                        "Credit: trustedcoin, Esplora and mempool.space"
+                    ],
+                    "link": "https://github.com/MaxSikorski/trust-issues",
+                    "linkLabel": "GitHub: trust-issues",
+                    "links": [
+                        {
+                            "label": "trustedcoin",
+                            "url": "https://github.com/nbd-wtf/trustedcoin"
+                        },
+                        {
+                            "label": "mempool.space",
+                            "url": "https://mempool.space"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Live: Catch a Liar in Your Browser",
+                    "body": "Three pretend explorers, one of them lying. Five lies, five catches.",
+                    "bullets": [
+                        "The real Trust Issues code, compiled to WebAssembly",
+                        "Works offline, nothing to install"
+                    ],
+                    "link": "https://maxsikorski.github.io/trust-issues/",
+                    "linkLabel": "Play the liar demo"
+                },
+                {
+                    "heading": "Live: My Node on Stage",
+                    "bullets": [
+                        "Three explorers over Tor: all healthy, same tip, synced",
+                        "No bitcoind anywhere, a few hundred MB on disk",
+                        "LND and Core Lightning both talk to it as if it were bitcoind",
+                        "It warns when explorers disagree: last night one said 1 sat/vB, two said 3,899"
+                    ],
+                    "link": "https://github.com/MaxSikorski/trust-issues#what-milestone-1-does",
+                    "linkLabel": "What it checks"
+                },
+                {
+                    "heading": "New This Week: Sparrow on Trust Issues",
+                    "body": "\"Connected to Trust Issues.\"",
+                    "bullets": [
+                        "My meetup-demo wallet: 50,000 signet sats, confirmed",
+                        "No full node anywhere"
+                    ],
+                    "link": "https://github.com/MaxSikorski/trust-issues#use-it-as-your-wallets-electrum-server",
+                    "linkLabel": "Use it as your Electrum server"
+                },
+                {
+                    "heading": "Live: Lightning to BlueWallet",
+                    "bullets": [
+                        "Core Lightning pays a 1,000-sat invoice",
+                        "Watch the BlueWallet balance go up"
+                    ],
+                    "link": "https://github.com/MaxSikorski/trust-issues",
+                    "linkLabel": "GitHub: trust-issues"
+                },
+                {
+                    "heading": "The Breach Test",
+                    "body": "I made my own LND cheat on purpose: I restored an old backup and closed with 20,000 sats it didn't own.",
+                    "bullets": [
+                        "Trust Issues proved the block; Core Lightning published the penalty 25 s later",
+                        "Mined one block later (333,211 → 333,212); it took the cheater's whole 36,530 sats",
+                        "Lesson: the penalty paid ~167 sat/vB because one explorer quoted crazy fees",
+                        "So the fee rule is my next fix"
+                    ],
+                    "link": "https://mempool.space/signet/tx/5a5417b2d969a1e635a75b9d31dca3c38e33f89bf60c81de8f803b21fd28451e",
+                    "linkLabel": "The penalty transaction"
+                },
+                {
+                    "heading": "Don't Take My Word for It",
+                    "body": "Scan them: the cheat, and my node's penalty one block later (signet).",
+                    "imageUrls": [
+                        "photos/2026-W49/builder-spotlight-qr-cheat-tx.png",
+                        "photos/2026-W49/builder-spotlight-qr-penalty-tx.png"
+                    ],
+                    "link": "https://mempool.space/signet/tx/6a29d6f1818d4708eaad953ae1fe1d9c0c0539dc016c524e22acff0ca426067a",
+                    "linkLabel": "Cheat: block 333,211",
+                    "links": [
+                        {
+                            "label": "Penalty: block 333,212",
+                            "url": "https://mempool.space/signet/tx/5a5417b2d969a1e635a75b9d31dca3c38e33f89bf60c81de8f803b21fd28451e"
+                        }
+                    ]
+                },
+                {
+                    "heading": "Honest Status: Signet Only",
+                    "body": "Please don't use it with real money. Before real sats:",
+                    "bullets": [
+                        "An outside review",
+                        "The fee fix",
+                        "The broadcast-status fix",
+                        "More independent explorers"
+                    ],
+                    "link": "https://github.com/MaxSikorski/trust-issues#whats-unsafe-for-real-money",
+                    "linkLabel": "What's unsafe for real money"
+                },
+                {
+                    "heading": "What I Shipped This Week",
+                    "bullets": [
+                        "An Electrum server, so Sparrow can use it (and now confirm payments)",
+                        "Pairing for Zeus (over a Tor onion) and BlueWallet (through a hub)",
+                        "A one-command quickstart, tested in a clean Ubuntu VM",
+                        "The proven chain is saved across restarts",
+                        "483 automated tests; 8 more PRs reviewed and waiting until after the meetup"
+                    ],
+                    "link": "https://github.com/MaxSikorski/trust-issues/pulls?q=is%3Apr+is%3Amerged",
+                    "linkLabel": "Merged pull requests"
+                },
+                {
+                    "heading": "Try It, and My Ask",
+                    "body": "Browser → one command → Sparrow. Then tell me how it went.",
+                    "imageUrl": "photos/2026-W49/builder-spotlight-qr-repo.png",
+                    "bullets": [
+                        "Looking for testers, and people who'd share their node's mempool",
+                        "And support to keep building this"
+                    ],
+                    "link": "https://github.com/MaxSikorski/trust-issues/blob/main/docs/try-it.md",
+                    "linkLabel": "Try it yourself",
+                    "links": [
+                        {
+                            "label": "Discussions",
+                            "url": "https://github.com/MaxSikorski/trust-issues/discussions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "max-builds",
+            "title": "Max's Corner: Guard Dog's First Real Check",
+            "description": "Guard Dog scans a real LND, matches its version against advisories, and sends the finding as a private Nostr DM",
+            "type": "discussion",
+            "accent": "bitcoin",
+            "slides": [
+                {
+                    "heading": "Max's Corner: Guard Dog's First Real Check",
+                    "body": "The first thing you can run against your own node.",
+                    "imageUrl": "photos/2026-W47/builder-spotlight-guard-dog-mockup.png",
+                    "bullets": [
+                        "scan --lnd: LND's version vs built-in advisories",
+                        "Findings arrive as a private Nostr DM (NIP-17)"
+                    ],
+                    "link": "https://github.com/MaxSikorski/guard-dog/pull/51",
+                    "linkLabel": "PR #51: scan --lnd"
+                },
+                {
+                    "heading": "Guard Dog: What Landed",
+                    "bullets": [
+                        "10 pull requests merged since last week",
+                        "Real LND v0.20.0: 2 findings. Upgraded to v0.20.8: none listed, and it still won't say \"safe\"",
+                        "Read-only by design: refuses any login that can do more than read, and refuses to run as root",
+                        "It recognizes a service before trusting its version, and refuses pasted secrets",
+                        "Next: checksummed release builds for a Pi and a PC (in review)"
+                    ],
+                    "link": "https://github.com/MaxSikorski/guard-dog",
+                    "linkLabel": "GitHub: guard-dog",
+                    "links": [
+                        {
+                            "label": "PR #52: release builds",
+                            "url": "https://github.com/MaxSikorski/guard-dog/pull/52"
+                        },
+                        {
+                            "label": "Roadmap",
+                            "url": "https://github.com/MaxSikorski/guard-dog/blob/main/ROADMAP.md"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "quick-tip",
+            "title": "Quick Tip: Two Checks Tonight",
+            "description": "Five minutes: stop your node from announcing itself, and check your miner's pool connection",
+            "type": "tool",
+            "accent": "bitcoin",
+            "slides": [
+                {
+                    "heading": "Quick Tip: Two Checks Tonight",
+                    "body": "Two five-minute checks after this week's stories.",
+                    "bullets": [
+                        "Node wallet: run Tor-only (onlynet=onion), or set walletbroadcast=0 and broadcast by hand",
+                        "Don't reuse receive addresses: the rebroadcast trick needs a used address",
+                        "Miner: if your pool URL starts with stratum+tcp://, it's plain text. Switch to Stratum V2 or TLS if your pool and firmware support it",
+                        "Bitaxe on AxeOS 2.14+: Splash Pool SV2 on port 3336 with its authority key"
+                    ],
+                    "link": "https://delvingbitcoin.org/t/exploiting-wallet-rebroadcast-to-link-addresses-to-node-ips-and-more/3123",
+                    "linkLabel": "The rebroadcast leak",
+                    "links": [
+                        {
+                            "label": "Braiins: the hijack",
+                            "url": "https://braiins.com/blog/bitcoin-hashrate-hijacking-unencrypted-stratum-v1"
+                        },
+                        {
+                            "label": "Splash Pool setup",
+                            "url": "https://splashpool.us/start"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "community-news",
+            "title": "Community News & Topics",
+            "description": "Share what you're interested in talking about, and get the daily brief",
+            "type": "text",
+            "slides": [
+                {
+                    "heading": "Next Week's Meetup",
+                    "body": "Find something you're interested in talking about? Share it here and we'll cover it in next week's meetup!",
+                    "link": "https://github.com/MaxSikorski/bitcoin-nostr-weekly-news/issues",
+                    "linkLabel": "Submit a Topic"
+                },
+                {
+                    "heading": "Get The Daily Relay",
+                    "body": "New: Bitcoin, Nostr and freedom tech, one page in your inbox every weekday morning. Everything we find between meetups, from the same research. Free. Scan to subscribe.",
+                    "link": "https://thedailyrelay.substack.com/subscribe",
+                    "linkLabel": "thedailyrelay.substack.com"
+                }
+            ]
+        }
+    ]
+}
