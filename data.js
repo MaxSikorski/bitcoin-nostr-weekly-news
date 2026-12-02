@@ -844,7 +844,8 @@ window.INLINE_WEEKS = {
                             "Three explorers over Tor: all healthy, same tip, synced",
                             "No bitcoind anywhere, a few hundred MB on disk",
                             "LND and Core Lightning both talk to it as if it were bitcoind",
-                            "It warns when explorers disagree: last night one said 1 sat/vB, two said 3,899"
+                            "It warns when explorers disagree on fees, and one explorer can't set my fee alone",
+                            "On screen: my stage view, live: every block, every explorer, every payment"
                         ],
                         "link": "https://github.com/MaxSikorski/trust-issues#what-milestone-1-does",
                         "linkLabel": "What it checks"
@@ -854,7 +855,8 @@ window.INLINE_WEEKS = {
                         "body": "\"Connected to Trust Issues.\"",
                         "bullets": [
                             "My meetup-demo wallet: 50,000 signet sats, confirmed",
-                            "No full node anywhere"
+                            "No full node anywhere",
+                            "Live: my Lightning node sends 20,000 sats on-chain; we'll see it confirm at the end"
                         ],
                         "link": "https://github.com/MaxSikorski/trust-issues#use-it-as-your-wallets-electrum-server",
                         "linkLabel": "Use it as your Electrum server"
@@ -862,7 +864,7 @@ window.INLINE_WEEKS = {
                     {
                         "heading": "Live: Lightning to BlueWallet",
                         "bullets": [
-                            "Core Lightning pays a 1,000-sat invoice",
+                            "While Sparrow's payment waits for a block: Core Lightning pays BlueWallet 1,000 sats",
                             "Watch the BlueWallet balance go up"
                         ],
                         "link": "https://github.com/MaxSikorski/trust-issues",
@@ -875,7 +877,7 @@ window.INLINE_WEEKS = {
                             "Trust Issues proved the block; Core Lightning published the penalty 25 s later",
                             "Mined one block later (333,211 → 333,212); it took the cheater's whole 36,530 sats",
                             "Lesson: the penalty paid ~167 sat/vB because one explorer quoted crazy fees",
-                            "So the fee rule is my next fix"
+                            "So I'm making the fee rules stricter, and that's next"
                         ],
                         "link": "https://mempool.space/signet/tx/5a5417b2d969a1e635a75b9d31dca3c38e33f89bf60c81de8f803b21fd28451e",
                         "linkLabel": "The penalty transaction"
@@ -895,6 +897,12 @@ window.INLINE_WEEKS = {
                                 "url": "https://mempool.space/signet/tx/5a5417b2d969a1e635a75b9d31dca3c38e33f89bf60c81de8f803b21fd28451e"
                             }
                         ]
+                    },
+                    {
+                        "heading": "Back to Sparrow",
+                        "body": "Sent by my Lightning node, confirmed in my wallet, and neither one has a Bitcoin node.",
+                        "link": "https://github.com/MaxSikorski/trust-issues#use-it-as-your-wallets-electrum-server",
+                        "linkLabel": "Use it as your Electrum server"
                     },
                     {
                         "heading": "Honest Status: Signet Only",
@@ -925,7 +933,7 @@ window.INLINE_WEEKS = {
                         "body": "Browser → one command → Sparrow. Then tell me how it went.",
                         "imageUrl": "photos/2026-W49/builder-spotlight-qr-repo.png",
                         "bullets": [
-                            "Looking for testers, and people who'd share their node's mempool",
+                            "Looking for testers, and people running mempool on their node who'd share it over Tor",
                             "And support to keep building this"
                         ],
                         "link": "https://github.com/MaxSikorski/trust-issues/blob/main/docs/try-it.md",
