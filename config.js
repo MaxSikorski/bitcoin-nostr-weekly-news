@@ -68,3 +68,13 @@ window.SITE_CONFIG = {
     liveAccent: "#f7931a",
     archive: { openMonths: 0 }   // every month collapsed by default (Max, 2026-09-23)
 };
+
+// Seasonal dressing (Max, 2026-10-08: full colour is the sanctioned exception to monochrome). Homepage only.
+// `holiday-snow.js` (same file as the 3DP site's) decides by date: Nov 21 – Jan 6 (?snow forces it; snowmen, lights, Santa).
+// Loaded from here so the engine files stay byte-identical with the sister site.
+(function () {
+    if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
+    window.SEASONAL_SNOW_HOME = true;
+    var s = document.createElement('script'); s.src = 'holiday-snow.js'; s.defer = true;
+    document.head.appendChild(s);
+})();
